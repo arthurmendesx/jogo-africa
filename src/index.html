@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo da África</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>África</h1>
+        </div>
+        <div class="config">
+            <h2>Configurações</h2>
+            <div class="config-content">
+                <div class="config-item">
+                    <label for="">Quantidade de jogadores</label>
+                    <input type="number" id="quantidade-jogadores" min="2" max="10" value="2">
+                </div>
+                <div class="config-item">
+                    <label for="">Nome dos jogadores</label>
+                    <textarea id="nome-jogadores" placeholder="Digite o nome de cada jogador em uma linha separada"></textarea>
+                    <label for="">Quantidade de palavras por jogador</label>
+                    <input type="number" id="quantidade-palavras">
+                    <label for="">Tempo por rodada em segundos</label>
+                    <input type="number" id="quantidade-tempo">
+                    <label for="">Sortear duplas</label>
+                    <input type="checkbox" id="sortear-duplas"></input>
+                    <label for="">Sortear palavras</label>
+                    <input type="checkbox" id="sortear-palavras"></input>
+                </div>
+                <div class="config-item">
+                    <button id="iniciar" class="inicio"href="jogo.html">Iniciar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="script/script.js"></script>
+</body>
+</html>
