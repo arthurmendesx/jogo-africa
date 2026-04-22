@@ -1,29 +1,34 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jogo da África</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
     <div class="container">
         <div class="header">
             <h1>África</h1>
         </div>
-        <div class="config">
+        <div class="config-run-game">
             <h2 class="npalavras">Palavras</h2>
             <div class="config-content">
                 <div class="config-item">
-                    <label for="nome-jogadores" class="jogadoratual"></label>
-                    <textarea id="nome-jogadores" placeholder="Uma palavra em cada linha"></textarea>
+                    <label for="palavras-jogadores" class="jogadoratual"></label>
+                    <textarea id="palavras-jogadores" placeholder="Uma palavra em cada linha"></textarea>
                 </div>
                 <div class="config-item">
                     <button id="Proximo" class="Proximo">Proximo</button>
+                    <button class="voltar">Resetar jogo</button>
+                    <button class="iniciarJogo">Iniciar Jogo</button>
                 </div>
             </div>
         </div>
     </div>
-    <script type="module" src="script/script.js"></script>
+    <script type="module" src="script/jogo.js"></script>
 </body>
+
 </html>

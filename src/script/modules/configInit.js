@@ -1,32 +1,35 @@
+export function getGameConfig() {
+  const jogadores = JSON.parse(localStorage.getItem("jogadores") || "[]");
+  const configuracoes = JSON.parse(localStorage.getItem("configuracoes") || "[]");
+  return { jogadores, configuracoes };
+}
+
 export default function initGame() {
   const inputsConfig = Array.from(document.querySelectorAll("input"));
   const textarea = document.querySelector("textarea");
   const enviarDados = document.querySelector(".inicio");
 
-  function salvarConfig() {
-    //salvar jogadores
-    let jogadores = [];
-    const formatJogadores = textarea.value.split("\n");
-    formatJogadores.forEach((jogador) => {
-      jogadores.push(jogador);
-    });
-    //configurações
-    let configJogo = [];
-    inputsConfig.forEach((config) => {
-      if (config.type == "checkbox") {
-        configJogo.push(config.checked);
-      } else {
-        configJogo.push(config.value);
+  function salvarConfig(event) {
+    event.preventDefault();
+
+    const jogadores = textarea.value
+      .split("\n")
+      .map((jogador) => jogador.trim())
+      .filter(Boolean);
+
+    const configJogo = inputsConfig.map((config) => {
+      if (config.type === "checkbox") {
+        return config.checked;
       }
+      return config.value;
     });
-    const configGeral = {
-      jogadores: jogadores,
-      configuracoes: configJogo
-    }
-    localStorage.setItem("jogadores", jogadores);
-    localStorage.setItem("configuracoes", configJogo);
+
+    localStorage.setItem("jogadores", JSON.stringify(jogadores));
+    localStorage.setItem("configuracoes", JSON.stringify(configJogo));
     window.location.href = "jogo.html";
-    return configGeral
   }
-  enviarDados.addEventListener("click", salvarConfig);
+
+  if (enviarDados) {
+    enviarDados.addEventListener("click", salvarConfig);
+  }
 }

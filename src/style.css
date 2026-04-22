@@ -52,3 +52,32 @@ textarea {
     background-color: #4CAF50;
     color: white;
 }
+
+.voltar {
+    padding: 10px 20px;
+    border-radius: 5px;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    background-color: red;
+    color: white;
+}
+
+.config-btn-run-game button {
+    font-size: 20px;
+    padding: 40px 50px;
+    border-radius: 5px;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    background-color: #4CAF50;
+    color: white;
+}
+
+.config-run-game{
+    font-size: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
